@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - AAJAA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#1a3727',
+                        brandGold: '#cda651',
+                        brandGoldHover: '#b89247',
+                        brandRed: '#541514'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-stone-800 antialiased bg-stone-50">
+
+    <!-- Announcement Bar -->
+    <div class="w-full bg-brandRed py-2 px-4 text-center">
+        <p class="text-white text-sm tracking-widest uppercase font-light">🌿 Free Delivery on Orders Above ₹999 &nbsp;|&nbsp; 100% Pure. Cold-Pressed. From Andaman.</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-brandGreen w-full z-20 sticky top-0 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <a href="aajaa.html" class="text-white font-serif text-3xl tracking-widest font-bold">AAJAA</a>
+                <a href="aajaa.html" class="text-brandGold hover:text-white transition text-sm tracking-widest uppercase flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    Back to Store
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Steps -->
+    <div class="bg-white border-b border-stone-200 py-4">
+        <div class="max-w-5xl mx-auto px-4 flex items-center justify-center gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-brandGreen text-white flex items-center justify-center text-xs font-bold">1</span>
+                <span class="font-bold text-brandGreen uppercase tracking-widest">Shipping</span>
+            </div>
+            <div class="h-px w-12 bg-stone-300"></div>
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-stone-300 text-white flex items-center justify-center text-xs font-bold" id="step2-dot">2</span>
+                <span class="text-stone-400 uppercase tracking-widest" id="step2-label">Payment</span>
+            </div>
+            <div class="h-px w-12 bg-stone-300"></div>
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-stone-300 text-white flex items-center justify-center text-xs font-bold" id="step3-dot">3</span>
+                <span class="text-stone-400 uppercase tracking-widest" id="step3-label">Confirm</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Checkout Content -->
+    <main class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+        <!-- Left: Form Area -->
+        <div class="lg:col-span-2">
+
+            <!-- STEP 1: Shipping -->
+            <div id="step1" class="bg-white p-8 shadow-sm border border-stone-100">
+                <h2 class="text-2xl font-serif text-brandGreen mb-8 tracking-wide">Shipping Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">First Name *</label>
+                        <input type="text" id="firstName" placeholder="e.g. Rahul" class="w-full border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Last Name *</label>
+                        <input type="text" id="lastName" placeholder="e.g. Sharma" class="w-full border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Email Address *</label>
+                        <input type="email" id="email" placeholder="you@example.com" class="w-full border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Phone Number *</label>
+                        <div class="flex">
+                            <span class="bg-stone-100 border border-r-0 border-stone-300 px-4 py-3 text-stone-600 font-bold select-none">+91</span>
+                            <input type="tel" id="phone" placeholder="98765 43210" maxlength="10" class="flex-1 border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Address Line 1 *</label>
+                        <input type="text" id="address1" placeholder="House No, Street, Area" class="w-full border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Address Line 2</label>
+                        <input type="text" id="address2" placeholder="Landmark, Locality (Optional)" class="w-full border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">City *</label>
+                        <input type="text" id="city" placeholder="City" class="w-full border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">State *</label>
+                        <select id="state" class="w-full border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700 bg-white">
+                            <option value="">Select State</option>
+                            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option>
+                            <option>Chhattisgarh</option><option>Delhi</option><option>Goa</option><option>Gujarat</option>
+                            <option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option>
+                            <option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option>
+                            <option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
+                            <option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
+                            <option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option>
+                            <option>West Bengal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">PIN Code *</label>
+                        <input type="text" id="pincode" placeholder="e.g. 842001" maxlength="6" class="w-full border border-stone-300 px-4 py-3 focus:outline-none focus:border-brandGreen transition text-stone-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Country</label>
+                        <input type="text" value="India" disabled class="w-full border border-stone-200 px-4 py-3 bg-stone-50 text-stone-400 cursor-not-allowed">
+                    </div>
+                </div>
+                <button onclick="goToPayment()" class="mt-10 w-full bg-brandGreen hover:bg-brandGreen/90 text-white font-bold py-4 uppercase tracking-[0.2em] transition text-sm">
+                    Continue to Payment →
+                </button>
+            </div>
+
+            <!-- STEP 2: Payment -->
+            <div id="step2" class="bg-white p-8 shadow-sm border border-stone-100 hidden">
+                <h2 class="text-2xl font-serif text-brandGreen mb-8 tracking-wide">Payment Method</h2>
+
+                <!-- Payment Options -->
+                <div class="space-y-4">
+                    <!-- UPI -->
+                    <label class="flex items-center gap-4 p-5 border-2 border-stone-200 cursor-pointer hover:border-brandGold transition has-[:checked]:border-brandGold has-[:checked]:bg-yellow-50">
+                        <input type="radio" name="payment" value="upi" class="accent-brandGreen" checked>
+                        <div>
+                            <p class="font-bold text-stone-800">UPI Payment</p>
+                            <p class="text-stone-500 text-sm">GPay, PhonePe, Paytm, BHIM & more</p>
+                        </div>
+                        <span class="ml-auto text-2xl">📱</span>
+                    </label>
+
+                    <!-- Bank Transfer -->
+                    <label class="flex items-center gap-4 p-5 border-2 border-stone-200 cursor-pointer hover:border-brandGold transition has-[:checked]:border-brandGold has-[:checked]:bg-yellow-50">
+                        <input type="radio" name="payment" value="bank" class="accent-brandGreen">
+                        <div>
+                            <p class="font-bold text-stone-800">Bank Transfer / NEFT</p>
+                            <p class="text-stone-500 text-sm">Direct transfer to our bank account</p>
+                        </div>
+                        <span class="ml-auto text-2xl">🏦</span>
+                    </label>
+                </div>
+
+                <!-- UPI Payment Details -->
+                <div id="upiField" class="mt-6 bg-stone-50 border border-stone-200 p-6 rounded-sm">
+                    <p class="text-xs font-bold uppercase tracking-widest text-stone-500 mb-4">Scan QR or Pay via UPI</p>
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <!-- QR Code generated from UPI link -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=enterpriseshreebankebihari@oksbi&pn=SHREE+BANKE+BIHARI+ENTERPRISES&am=559&cu=INR&tn=AAJAA+Virgin+Coconut+Oil" alt="UPI QR Code" class="w-36 h-36 border border-stone-200 rounded">
+                        <div class="text-sm text-stone-600 space-y-2">
+                            <p><strong class="text-stone-800">UPI ID:</strong> enterpriseshreebankebihari@oksbi</p>
+                            <p><strong class="text-stone-800">Payee Name:</strong> SHREE BANKE BIHARI ENTERPRISES</p>
+                            <p class="text-xs text-stone-400">Scan QR with GPay / PhonePe / Paytm to pay directly.</p>
+                            <a id="upi-pay-btn" href="upi://pay?pa=enterpriseshreebankebihari@oksbi&pn=SHREE+BANKE+BIHARI+ENTERPRISES&am=559&cu=INR&tn=AAJAA+Virgin+Coconut+Oil" class="inline-block mt-2 bg-brandGreen text-white text-xs font-bold py-2 px-4 uppercase tracking-widest hover:bg-brandGreen/90 transition">
+                                Pay Now via UPI App
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Transfer Details -->
+                <div id="bankField" class="mt-6 bg-stone-50 border border-stone-200 p-6 rounded-sm hidden">
+                    <p class="text-xs font-bold uppercase tracking-widest text-stone-500 mb-4">Bank Transfer Details</p>
+                    <div class="text-sm text-stone-700 space-y-2">
+                        <p><strong>Account Name:</strong> SHREE BANKE BIHARI ENTERPRISES</p>
+                        <p><strong>Account Number:</strong> [Your Account Number]</p>
+                        <p><strong>IFSC Code:</strong> [Your IFSC Code]</p>
+                        <p><strong>Bank & Branch:</strong> [Your Bank Name & Branch]</p>
+                        <p class="text-xs text-stone-400 mt-3">Please use your Order ID as the payment reference. Share payment screenshot on WhatsApp or email after transfer.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mt-10">
+                    <button onclick="goToShipping()" class="flex-1 border-2 border-brandGreen text-brandGreen font-bold py-4 uppercase tracking-[0.1em] hover:bg-brandGreen hover:text-white transition text-sm">
+                        ← Back
+                    </button>
+                    <button onclick="goToConfirm()" class="flex-1 bg-brandGold hover:bg-brandGoldHover text-brandGreen font-bold py-4 uppercase tracking-[0.2em] transition text-sm">
+                        Place Order →
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Confirmation -->
+            <div id="step3" class="bg-white p-8 shadow-sm border border-stone-100 text-center hidden">
+                <div class="w-20 h-20 bg-brandGreen rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-brandGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h2 class="text-3xl font-serif text-brandGreen mb-4">Order Placed!</h2>
+                <p class="text-stone-500 text-lg mb-2">Thank you for your order.</p>
+                <p class="text-stone-500 mb-8">A confirmation will be sent to your email. We will dispatch your <strong class="text-brandGreen">AAJAA Virgin Coconut Oil</strong> shortly!</p>
+                <p class="text-brandGold font-bold text-xl mb-8" id="order-id">Order #AAJAA-2026-001</p>
+                <a href="aajaa.html" class="inline-block bg-brandGreen hover:bg-brandGreen/90 text-white font-bold py-4 px-12 uppercase tracking-[0.2em] transition text-sm">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Right: Order Summary -->
+        <div class="lg:col-span-1">
+            <div class="bg-brandGreen text-white p-8 shadow-sm sticky top-28">
+                <h2 class="text-xl font-serif text-brandGold mb-6 tracking-wide uppercase">Order Summary</h2>
+                <div class="flex gap-4 mb-6 border-b border-white/10 pb-6">
+                    <img src="images/aajaa-virgin-coconut-oil.png" alt="AAJAA Product" class="w-16 h-20 object-contain bg-white/10 p-1">
+                    <div>
+                        <p class="font-bold text-white">AAJAA Virgin Coconut Oil</p>
+                        <p class="text-white/60 text-sm mt-1">500 ML · Cold-Pressed</p>
+                        <p class="text-brandGold font-bold mt-2">₹559</p>
+                    </div>
+                    <!-- Quantity -->
+                    <div class="ml-auto flex flex-col items-center gap-2">
+                        <button onclick="changeQty(1)" class="w-7 h-7 bg-white/10 hover:bg-brandGold/50 text-white rounded-full text-lg flex items-center justify-center">+</button>
+                        <span id="qty" class="text-white font-bold text-lg">1</span>
+                        <button onclick="changeQty(-1)" class="w-7 h-7 bg-white/10 hover:bg-brandGold/50 text-white rounded-full text-lg flex items-center justify-center">−</button>
+                    </div>
+                </div>
+
+                <!-- Coupon Code -->
+                <div class="flex gap-2 mb-6">
+                    <input type="text" id="coupon" placeholder="Coupon Code" class="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/40 px-3 py-2 text-sm focus:outline-none focus:border-brandGold">
+                    <button onclick="applyCoupon()" class="bg-brandGold hover:bg-brandGoldHover text-brandGreen font-bold px-4 py-2 text-sm uppercase tracking-wide transition">Apply</button>
+                </div>
+                <p id="coupon-msg" class="text-sm text-brandGold/80 mb-4 hidden"></p>
+
+                <!-- Price Breakdown -->
+                <div class="space-y-3 text-sm border-t border-white/10 pt-6">
+                    <div class="flex justify-between text-white/70">
+                        <span>Subtotal (<span id="qty-label">1</span> item)</span>
+                        <span id="subtotal">₹559</span>
+                    </div>
+                    <div class="flex justify-between text-white/70">
+                        <span>Shipping</span>
+                        <span id="shipping-cost" class="text-green-400">FREE</span>
+                    </div>
+                    <div id="discount-row" class="hidden flex justify-between text-green-400">
+                        <span>Discount</span>
+                        <span id="discount-val">-₹0</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-brandGold text-lg border-t border-white/10 pt-4 mt-2">
+                        <span>Total</span>
+                        <span id="total-price">₹559</span>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+                    <div class="flex items-center gap-3 text-white/60 text-xs">
+                        <svg class="w-5 h-5 text-brandGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        100% Secure Checkout
+                    </div>
+                    <div class="flex items-center gap-3 text-white/60 text-xs">
+                        <svg class="w-5 h-5 text-brandGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                        Dispatched within 2–3 Business Days
+                    </div>
+                    <div class="flex items-center gap-3 text-white/60 text-xs">
+                        <svg class="w-5 h-5 text-brandGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        Easy 7-Day Return Policy
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brandGreen text-brandGold/60 py-8 border-t border-brandGold/20 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="tracking-widest text-sm uppercase">&copy; 2026 AAJAA. Exclusive Brand by SHREE BANKE BIHARI ENTERPRISES.</p>
+        </div>
+    </footer>
+
+    <script>
+        let qty = 1;
+        const basePrice = 559;
+        let discountApplied = 0;
+
+        function changeQty(delta) {
+            qty = Math.max(1, qty + delta);
+            document.getElementById('qty').textContent = qty;
+            document.getElementById('qty-label').textContent = qty;
+            updatePrices();
+        }
+
+        function updatePrices() {
+            const sub = basePrice * qty;
+            const total = Math.max(0, sub - discountApplied);
+            document.getElementById('subtotal').textContent = '₹' + sub;
+            document.getElementById('total-price').textContent = '₹' + total;
+            // Free shipping above 999
+            const isFree = sub >= 999;
+            const shippingEl = document.getElementById('shipping-cost');
+            shippingEl.textContent = isFree ? 'FREE' : '₹80';
+            shippingEl.className = isFree ? 'text-green-400' : 'text-white';
+            // Update UPI pay link amount dynamically
+            const upiBtn = document.getElementById('upi-pay-btn');
+            if(upiBtn) upiBtn.href = `upi://pay?pa=enterpriseshreebankebihari@oksbi&pn=SHREE+BANKE+BIHARI+ENTERPRISES&am=${total}&cu=INR&tn=AAJAA+Virgin+Coconut+Oil`;
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('coupon').value.trim().toUpperCase();
+            const msg = document.getElementById('coupon-msg');
+            msg.classList.remove('hidden');
+            if (code === 'AAJAA10') {
+                discountApplied = Math.round(basePrice * qty * 0.10);
+                document.getElementById('discount-val').textContent = '-₹' + discountApplied;
+                document.getElementById('discount-row').classList.remove('hidden');
+                document.getElementById('discount-row').classList.add('flex');
+                msg.textContent = '✅ 10% discount applied!';
+                msg.className = 'text-sm text-green-400 mb-4';
+            } else {
+                discountApplied = 0;
+                document.getElementById('discount-row').classList.add('hidden');
+                msg.textContent = '❌ Invalid coupon code.';
+                msg.className = 'text-sm text-red-400 mb-4';
+            }
+            updatePrices();
+        }
+
+        function goToPayment() {
+            const required = ['firstName','lastName','email','phone','address1','city','state','pincode'];
+            for (const id of required) {
+                if (!document.getElementById(id).value.trim()) {
+                    document.getElementById(id).closest('div').querySelector('input,select').classList.add('border-red-400');
+                    document.getElementById(id).focus();
+                    return;
+                }
+            }
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            document.getElementById('step2-dot').classList.replace('bg-stone-300','bg-brandGreen');
+            document.getElementById('step2-label').classList.replace('text-stone-400','text-brandGreen');
+            document.getElementById('step2-label').classList.add('font-bold');
+        }
+
+        function goToShipping() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+        }
+
+        function goToConfirm() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            document.getElementById('step3-dot').classList.replace('bg-stone-300','bg-brandGreen');
+            document.getElementById('step3-label').classList.replace('text-stone-400','text-brandGreen');
+            document.getElementById('step3-label').classList.add('font-bold');
+
+            const orderId = 'AAJAA-2026-' + Math.floor(Math.random() * 9000 + 1000);
+            document.getElementById('order-id').textContent = 'Order #' + orderId;
+
+            // Send order notification email to company
+            const name = document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = '+91 ' + document.getElementById('phone').value;
+            const address = document.getElementById('address1').value + ', ' + (document.getElementById('address2').value || '') + ', ' + document.getElementById('city').value + ', ' + document.getElementById('state').value + ' - ' + document.getElementById('pincode').value;
+            const payMethod = document.querySelector('input[name="payment"]:checked').value.toUpperCase();
+            const total = document.getElementById('total-price').textContent;
+
+            fetch("https://formsubmit.co/ajax/enterpriseshreebankebihari@gmail.com", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: `🛒 New Order ${orderId} - AAJAA Store`,
+                    "Order ID": orderId,
+                    "Customer Name": name,
+                    "Email": email,
+                    "Phone": phone,
+                    "Product": "AAJAA Virgin Coconut Oil 500ml x " + qty,
+                    "Total Amount": total,
+                    "Payment Method": payMethod,
+                    "Shipping Address": address,
+                })
+            }).catch(err => console.log('Email notification error:', err));
+        }
+
+        // Toggle UPI / Bank fields on payment change
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'payment') {
+                document.getElementById('upiField').classList.toggle('hidden', e.target.value !== 'upi');
+                document.getElementById('bankField').classList.toggle('hidden', e.target.value !== 'bank');
+            }
+        });
+    </script>
+</body>
+</html>

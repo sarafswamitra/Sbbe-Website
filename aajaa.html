@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAJAA Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#1a3727',
+                        brandGold: '#cda651',
+                        brandGoldHover: '#b89247',
+                        brandRed: '#541514'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-stone-800 antialiased bg-stone-50">
+
+    <!-- Announcement Bar -->
+    <div class="w-full bg-brandRed py-2 px-4 text-center">
+        <p class="text-white text-sm tracking-widest uppercase font-light">🌿 Free Delivery on Orders Above ₹999 &nbsp;|&nbsp; 100% Pure. Cold-Pressed. From Andaman.</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-brandGreen w-full z-20 sticky top-0 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-white font-serif text-4xl tracking-widest font-bold">AAJAA</a>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <div class="hidden md:flex space-x-10">
+                        <a href="#shop" class="text-brandGold hover:text-white transition uppercase text-sm tracking-widest">Wellness</a>
+                        <a href="index.html#contact" class="text-brandGold hover:text-white transition uppercase text-sm tracking-widest">Contact</a>
+                    </div>
+                    <!-- Cart Icon -->
+                    <button onclick="toggleCart()" class="relative text-brandGold hover:text-white transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-brandGold text-brandGreen text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex justify-between items-center p-6 bg-brandGreen">
+            <h2 class="text-white font-serif text-xl tracking-widest">Your Cart</h2>
+            <button onclick="toggleCart()" class="text-brandGold hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 text-stone-600">
+            <p id="cart-empty" class="text-center text-stone-400 mt-12">Your cart is empty.</p>
+        </div>
+        <div class="p-6 border-t border-stone-200">
+            <div class="flex justify-between mb-4">
+                <span class="font-bold text-stone-700">Total</span>
+                <span id="cart-total" class="font-bold text-brandGold text-xl">₹0</span>
+            </div>
+            <button onclick="window.location.href='checkout.html'" class="w-full bg-brandGreen text-white py-4 uppercase tracking-widest font-bold hover:bg-brandGreen/90 transition">
+                Checkout
+            </button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-40 hidden" onclick="toggleCart()"></div>
+
+    <!-- Hero Section -->
+    <div class="relative bg-brandGreen min-h-[85vh] flex items-center overflow-hidden">
+        <!-- Solid Green Background with subtle pattern -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 70% 50%, #cda651 0%, transparent 60%);"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full">
+            <div class="max-w-2xl mt-12 md:mt-0">
+                <h1 class="text-5xl md:text-7xl font-serif text-brandGold mb-6 leading-tight drop-shadow-md">
+                    PURE. HERITAGE.<br>QUALITY.
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-10 font-sans font-light tracking-wide leading-relaxed max-w-xl">
+                    Distinguish your routine with heritage-rooted, additive-free virgin oil.
+                </p>
+                <a href="#shop" class="inline-block bg-brandGold hover:bg-brandGoldHover text-brandGreen font-bold py-4 px-12 tracking-[0.2em] uppercase transition duration-300 shadow-lg text-sm">
+                    Shop Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Section -->
+    <section id="shop" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif text-brandGreen mb-4">Direct from Andaman</h2>
+                <div class="h-1 w-24 bg-brandGold mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Product Card -->
+                <div class="bg-white p-8 shadow-xl text-center border border-stone-100 rounded-sm transform transition hover:-translate-y-2 duration-300">
+                    <img src="images/aajaa-virgin-coconut-oil.png" alt="AAJAA Virgin Coconut Oil" class="h-72 mx-auto mb-8 object-contain">
+                    <h3 class="text-2xl font-serif text-brandGreen mb-3">Virgin Coconut Oil</h3>
+                    <p class="text-stone-500 mb-6 font-light">500 ML &middot; 100% Premium Quality</p>
+                    <p class="text-2xl font-bold text-brandGold mb-8">₹ 559</p>
+                    <button onclick="addToCart('AAJAA Virgin Coconut Oil - 500ml', 559)" class="w-full bg-brandGreen hover:bg-brandGreen/90 text-white font-bold py-4 uppercase tracking-[0.1em] transition">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brandGreen text-brandGold/60 py-10 border-t border-brandGold/20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="tracking-widest text-sm uppercase">&copy; 2026 AAJAA. Exclusive Brand by SHREE BANKE BIHARI ENTERPRISES.</p>
+        </div>
+    </footer>
+    <script>
+        let cartItems = [];
+        let cartTotal = 0;
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function addToCart(name, price) {
+            cartItems.push({ name, price });
+            cartTotal += price;
+            document.getElementById('cart-count').textContent = cartItems.length;
+            document.getElementById('cart-total').textContent = '₹' + cartTotal;
+
+            const empty = document.getElementById('cart-empty');
+            if(empty) empty.remove();
+
+            const cartItemsDiv = document.getElementById('cart-items');
+            const item = document.createElement('div');
+            item.className = 'flex justify-between items-center py-4 border-b border-stone-100';
+            item.innerHTML = `<span class="text-stone-700 font-medium">${name}</span><span class="text-brandGold font-bold">₹${price}</span>`;
+            cartItemsDiv.appendChild(item);
+
+            toggleCart();
+        }
+    </script>
+</body>
+</html>
